@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Applications{% endblock %}
+{% block content %}<h1>Applications</h1><p class="sub">Every student application with the resume they sent.</p>
+<form class="filters" method="get">
+ <div><label for="q">Search</label><input id="q" name="q" value="{{ f.q }}" placeholder="Student or job"></div>
+ <div><label for="company">Company</label><select id="company" name="company"><option value="">All</option>{% for c in companies %}<option value="{{ c.pk }}" {% if f.company == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+ <div><label for="category">Category</label><select id="category" name="category"><option value="">All</option>{% for c in categories %}<option value="{{ c.pk }}" {% if f.category == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+ <div><label for="status">Status</label><select id="status" name="status"><option value="">All</option>{% for v, l in statuses %}<option value="{{ v }}" {% if f.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+ <div><label for="rel">Relevance</label><select id="rel" name="rel"><option value="">All</option><option value="yes" {% if f.rel == 'yes' %}selected{% endif %}>Relevant</option><option value="no" {% if f.rel == 'no' %}selected{% endif %}>Not relevant</option></select></div>
+ <button type="submit">Filter</button></form>
+<div class="card tablewrap"><table><thead><tr><th>Student</th><th>Job</th><th>Company</th><th>Category</th><th>Match</th><th>Status</th><th>Applied</th><th>Resume</th></tr></thead><tbody>
+{% for a in page %}<tr><td>{{ a.student.name }}</td><td>{{ a.job.title }}</td><td>{{ a.job.company.name }}</td><td>{{ a.job.category.name }}</td><td>{{ a.match_score }}%</td>
+<td><span class="badge {{ a.status }}">{{ a.get_status_display }}</span></td><td>{{ a.applied_at|date:"d M Y" }}</td>
+<td>{% if a.student.resume %}<a href="{% url 'resume' a.student.pk %}" target="_blank" rel="noopener">View</a>{% else %}<span class="muted">None</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="8" class="muted">No applications match.</td></tr>{% endfor %}</tbody></table></div>
+{% include "portal/_pager.html" %}{% endblock %}

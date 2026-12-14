@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Jobs{% endblock %}
+{% block content %}<h1>All jobs</h1><p class="sub">What businesses are hiring for.</p>
+<div class="card tablewrap"><table><thead><tr><th>Job</th><th>Company</th><th>Category</th><th>Skills required</th><th>Openings</th><th>Applicants</th><th>Status</th></tr></thead><tbody>
+{% for j in page %}<tr><td>{{ j.title }}</td><td>{{ j.company.name }}</td><td>{{ j.category.name }}</td><td>{% for s in j.skill_list %}<span class="chip">{{ s }}</span>{% endfor %}</td><td>{{ j.openings }}</td><td>{{ j.n_apps }}</td>
+<td>{% if j.is_open %}<span class="badge selected">Open</span>{% else %}<span class="badge">Closed</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="7" class="muted">No jobs.</td></tr>{% endfor %}</tbody></table></div>
+{% include "portal/_pager.html" %}{% endblock %}

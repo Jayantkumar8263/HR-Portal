@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<h1>{{ title }}</h1><p class="sub"></p>
+<div class="card" style="max-width:640px"><form method="post" class="stack" {% if multipart %}enctype="multipart/form-data"{% endif %}>
+{% csrf_token %}{{ form.as_div }}<button type="submit">Save</button></form></div>{% endblock %}

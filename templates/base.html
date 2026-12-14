@@ -1,0 +1,40 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}HR Portal{% endblock %} · HR Portal</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body class="{% if user.is_authenticated %}role-{{ user.role }}{% endif %}">
+{% if user.is_authenticated %}
+<div class="shell">
+ <nav class="side" aria-label="Main">
+  <a class="brand" href="{% url 'dashboard' %}">HR Portal</a>
+  <div class="who">{{ user.get_full_name|default:user.username }}<br>{{ user.get_role_display }}</div>
+  {% if user.is_student %}
+   <a class="nav" href="{% url 'student_dashboard' %}">Dashboard</a>
+   <a class="nav" href="{% url 'job_list' %}">Browse jobs</a>
+   <a class="nav" href="{% url 'my_applications' %}">My applications</a>
+   <a class="nav" href="{% url 'student_profile' %}">Profile &amp; resume</a>
+  {% elif user.is_company %}
+   <a class="nav" href="{% url 'company_dashboard' %}">Dashboard</a>
+   <a class="nav" href="{% url 'company_jobs' %}">My jobs</a>
+   <a class="nav" href="{% url 'company_applicants' %}">Applicants</a>
+   <a class="nav" href="{% url 'company_profile' %}">Company profile</a>
+  {% else %}
+   <a class="nav" href="{% url 'hr_dashboard' %}">Dashboard</a>
+   <a class="nav" href="{% url 'hr_applications' %}">Applications</a>
+   <a class="nav" href="{% url 'hr_students' %}">Students</a>
+   <a class="nav" href="{% url 'hr_jobs' %}">Jobs</a>
+  {% endif %}
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+ </nav>
+ <main>
+  {% include "portal/_messages.html" %}
+  {% block content %}{% endblock %}
+ </main>
+</div>
+{% else %}
+ {% include "portal/_messages.html" %}
+ {% block public %}{% endblock %}
+{% endif %}
+{% if charts %}{{ charts|json_script:"charts-data" }}
+<script src="{% static 'js/chart.umd.js' %}"></script><script src="{% static 'js/app.js' %}"></script>{% endif %}
+</body></html>

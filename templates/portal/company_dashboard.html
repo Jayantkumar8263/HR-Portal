@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<div class="row"><div><h1>Hiring dashboard</h1><p class="sub">Relevant means the applicant has at least {{ RELEVANCE }}% of the skills you asked for.</p></div><a class="btn" href="{% url 'job_new' %}">Post a job</a></div>
+{% include "portal/_kpis.html" %}
+<div class="grid g2">
+ <div class="card"><h2>Relevant vs not relevant</h2><div class="chart"><canvas id="chart-relevance"></canvas></div></div>
+ <div class="card"><h2>Application status</h2><div class="chart"><canvas id="chart-status"></canvas></div></div>
+ <div class="card"><h2>Applicants per job</h2><div class="chart"><canvas id="chart-per_job"></canvas></div></div>
+ <div class="card"><h2>Applications, last 14 days</h2><div class="chart"><canvas id="chart-daily"></canvas></div></div>
+</div>
+<div class="card tablewrap" style="margin-top:16px"><h2>Jobs</h2><table><thead><tr><th>Job</th><th>Openings</th><th>Applicants</th><th>Relevant</th><th>Selected</th><th></th></tr></thead><tbody>
+{% for j in jobs %}<tr><td>{{ j.title }}{% if not j.is_open %} <span class="badge">Closed</span>{% endif %}</td><td>{{ j.openings }}</td><td>{{ j.n_apps }}</td><td>{{ j.n_rel }}</td><td>{{ j.n_sel }}</td><td><a href="{% url 'company_applicants' %}?job={{ j.pk }}">View applicants</a></td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No jobs yet. <a href="{% url 'job_new' %}">Post your first job</a>.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

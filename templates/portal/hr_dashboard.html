@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<h1>HR analytics</h1><p class="sub">Student supply against company demand.</p>
+{% include "portal/_kpis.html" %}
+<div class="grid g2">
+ <div class="card"><h2>Students vs applications vs open positions</h2><div class="chart"><canvas id="chart-supply_demand"></canvas></div></div>
+ <div class="card"><h2>Applications and openings by company</h2><div class="chart"><canvas id="chart-company_apps"></canvas></div></div>
+ <div class="card"><h2>What businesses are hiring for (open jobs by category)</h2><div class="chart"><canvas id="chart-categories"></canvas></div></div>
+ <div class="card"><h2>What students are applying for</h2><div class="chart"><canvas id="chart-cat_apps"></canvas></div></div>
+ <div class="card"><h2>Skills: demand vs supply</h2><div class="chart"><canvas id="chart-skills"></canvas></div></div>
+ <div class="card"><h2>Application status</h2><div class="chart"><canvas id="chart-status"></canvas></div></div>
+ <div class="card" style="grid-column:1/-1"><h2>Applications, last 14 days</h2><div class="chart"><canvas id="chart-daily"></canvas></div></div>
+</div>
+<div class="card tablewrap" style="margin-top:16px"><h2>Companies</h2><table><thead><tr><th>Company</th><th>Industry</th><th>Open jobs</th><th>Openings</th><th>Applications</th><th>Relevant</th><th>Selected</th></tr></thead><tbody>
+{% for c in companies %}<tr><td>{{ c.name }}</td><td>{{ c.industry }}</td><td>{{ c.open_jobs }}</td><td>{{ c.openings }}</td><td>{{ c.n_apps }}</td><td>{{ c.n_rel }}</td><td>{{ c.n_sel }}</td></tr>
+{% empty %}<tr><td colspan="7" class="muted">No companies yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card tablewrap" style="margin-top:16px"><div class="row"><h2>Latest applications</h2><a href="{% url 'hr_applications' %}">See all</a></div><table><tbody>
+{% for a in recent %}<tr><td>{{ a.student.name }}</td><td>{{ a.job.title }} · {{ a.job.company.name }}</td><td><span class="badge {{ a.status }}">{{ a.get_status_display }}</span></td><td>{% if a.student.resume %}<a href="{% url 'resume' a.student.pk %}" target="_blank" rel="noopener">Resume</a>{% endif %}</td></tr>
+{% empty %}<tr><td class="muted">No applications yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Students{% endblock %}
+{% block content %}<h1>Students</h1><p class="sub">Everyone available for jobs.</p>
+<form class="filters" method="get"><div><label for="applied">Applied</label><select id="applied" name="applied"><option value="">All</option><option value="yes" {% if flt == 'yes' %}selected{% endif %}>Has applied</option><option value="no" {% if flt == 'no' %}selected{% endif %}>Not applied yet</option></select></div><button type="submit">Filter</button></form>
+<div class="card tablewrap"><table><thead><tr><th>Student</th><th>Education</th><th>Skills</th><th>Applications</th><th>Resume</th></tr></thead><tbody>
+{% for s in page %}<tr><td>{{ s.name }}<br><span class="muted">{{ s.user.email }}</span></td><td>{{ s.education }}{% if s.cgpa %}<br><span class="muted">CGPA {{ s.cgpa }}</span>{% endif %}</td>
+<td>{% for sk in s.skill_list %}<span class="chip">{{ sk }}</span>{% endfor %}</td><td>{{ s.n_apps }}</td>
+<td>{% if s.resume %}<a href="{% url 'resume' s.pk %}" target="_blank" rel="noopener">View</a>{% else %}<span class="muted">None</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No students.</td></tr>{% endfor %}</tbody></table></div>
+{% include "portal/_pager.html" %}{% endblock %}

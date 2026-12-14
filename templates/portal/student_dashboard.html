@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<h1>Your dashboard</h1><p class="sub">What companies are hiring for, and where you stand.</p>
+{% if not has_resume %}<div class="msgs"><li class="error" style="list-style:none">Upload your resume and skills in <a href="{% url 'student_profile' %}">your profile</a> to start applying.</li></div>{% endif %}
+{% include "portal/_kpis.html" %}
+<div class="grid g2">
+ <div class="card"><h2>Open jobs by category</h2><div class="chart"><canvas id="chart-categories"></canvas></div></div>
+ <div class="card"><h2>Skills in demand</h2><p class="muted" style="margin:-6px 0 8px;font-size:.85rem">Teal = you have it, amber = you don't yet.</p><div class="chart"><canvas id="chart-skills"></canvas></div></div>
+ <div class="card"><h2>My applications</h2><div class="chart"><canvas id="chart-status"></canvas></div></div>
+ <div class="card"><h2>Best matches for you</h2>
+  {% for score, job in recommended %}<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)">
+   <div><a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a><br><span class="muted">{{ job.company.name }}</span></div>
+   <div style="min-width:90px"><span class="muted">{{ score }}% match</span><div class="bar" style="--w:{{ score }}%"><i></i></div></div></div>
+  {% empty %}<p class="muted">No open jobs to recommend right now.</p>{% endfor %}</div>
+</div>{% endblock %}

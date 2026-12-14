@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}
+{% block public %}<div class="landing">
+<h1>Hiring, with the numbers in view.</h1>
+<p class="muted">One portal for job seekers, companies and HR. Every role gets its own dashboard.</p>
+<div class="row" style="justify-content:flex-start"><a class="btn" href="{% url 'login' %}">Log in</a></div>
+<div class="grid roles">
+ <div class="card" style="--c:var(--teal)"><h2>Job seekers</h2><p>See open roles, the skills companies ask for, and how well you match.</p><a class="btn ghost" href="{% url 'register_student' %}">Create account</a></div>
+ <div class="card" style="--c:var(--indigo)"><h2>Companies</h2><p>Post jobs, review applicants and track who is relevant and who is selected.</p><a class="btn ghost" href="{% url 'register_company' %}">Create account</a></div>
+ <div class="card" style="--c:var(--plum)"><h2>HR</h2><p>Compare student supply with company demand and read every resume. Invite code required.</p><a class="btn ghost" href="{% url 'register_hr' %}">Create account</a></div>
+</div></div>{% endblock %}

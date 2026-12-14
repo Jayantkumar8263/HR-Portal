@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}My applications{% endblock %}
+{% block content %}<h1>My applications</h1><p class="sub"></p>
+<div class="card tablewrap"><table><thead><tr><th>Job</th><th>Company</th><th>Applied</th><th>Match</th><th>Status</th></tr></thead><tbody>
+{% for a in apps %}<tr><td><a href="{% url 'job_detail' a.job.pk %}">{{ a.job.title }}</a></td><td>{{ a.job.company.name }}</td><td>{{ a.applied_at|date:"d M Y" }}</td><td>{{ a.match_score }}%</td><td><span class="badge {{ a.status }}">{{ a.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="5" class="muted">You haven't applied anywhere yet. <a href="{% url 'job_list' %}">Browse jobs</a>.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

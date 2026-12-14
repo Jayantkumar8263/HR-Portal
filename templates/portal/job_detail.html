@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ job.title }}{% endblock %}
+{% block content %}<p><a href="{% url 'job_list' %}">Back to jobs</a></p>
+<h1>{{ job.title }}</h1><p class="sub">{{ job.company.name }} · {{ job.category.name }} · {{ job.job_type }}{% if job.location %} · {{ job.location }}{% endif %} · {{ job.openings }} opening{{ job.openings|pluralize }}</p>
+<div class="grid g2"><div class="card"><h2>About the role</h2><p style="white-space:pre-line">{{ job.description }}</p>
+ <h2>Skills required</h2>
+ {% for s in have %}<span class="chip have">{{ s }}</span>{% endfor %}{% for s in missing %}<span class="chip miss">{{ s }}</span>{% endfor %}
+ <p class="muted" style="font-size:.85rem">Green = you have it. Red = missing. Your match: <b>{{ match }}%</b></p></div>
+ <div class="card"><h2>Apply</h2>
+ {% if app %}<p>You applied on {{ app.applied_at|date:"d M Y" }}.</p><span class="badge {{ app.status }}">{{ app.get_status_display }}</span>
+ {% elif not job.is_open %}<p class="muted">This job is closed.</p>
+ {% elif not has_resume %}<p>You need a resume on file before applying.</p><a class="btn" href="{% url 'student_profile' %}">Upload resume</a>
+ {% else %}<form method="post" class="stack">{% csrf_token %}<div><label for="cn">Note to the company (optional)</label><textarea id="cn" name="cover_note" rows="4" maxlength="1000"></textarea></div><button type="submit">Apply with my resume</button></form>{% endif %}</div></div>{% endblock %}

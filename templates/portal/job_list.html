@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Browse jobs{% endblock %}
+{% block content %}<h1>Browse jobs</h1><p class="sub">Open roles and the skills they need.</p>
+<form class="filters" method="get">
+ <div><label for="q">Search</label><input id="q" name="q" value="{{ q }}" placeholder="Title, company or skill"></div>
+ <div><label for="category">Category</label><select id="category" name="category"><option value="">All</option>
+  {% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+ <div><label for="sort">Sort</label><select id="sort" name="sort"><option value="">Newest</option><option value="match" {% if request.GET.sort == 'match' %}selected{% endif %}>Best match</option></select></div>
+ <button type="submit">Filter</button></form>
+<div class="card tablewrap"><table><thead><tr><th>Job</th><th>Category</th><th>Skills required</th><th>Openings</th><th>Your match</th><th></th></tr></thead><tbody>
+{% for r in page %}<tr><td><a href="{% url 'job_detail' r.job.pk %}"><b>{{ r.job.title }}</b></a><br><span class="muted">{{ r.job.company.name }}{% if r.job.location %} · {{ r.job.location }}{% endif %}</span></td>
+ <td>{{ r.job.category.name }}</td><td>{% for s in r.job.skill_list %}<span class="chip">{{ s }}</span>{% endfor %}</td>
+ <td>{{ r.job.openings }}</td><td><span class="muted">{{ r.match }}%</span><div class="bar" style="--w:{{ r.match }}%"><i></i></div></td>
+ <td>{% if r.applied %}<span class="badge selected">Applied</span>{% else %}<a class="btn sm" href="{% url 'job_detail' r.job.pk %}">View</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No jobs match your filters.</td></tr>{% endfor %}</tbody></table></div>
+{% include "portal/_pager.html" %}{% endblock %}

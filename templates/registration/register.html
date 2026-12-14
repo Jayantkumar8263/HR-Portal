@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block public %}<div class="auth"><div class="card"><h1>Create {{ role_label }} account</h1>
+<form method="post" class="stack">{% csrf_token %}{{ form.as_div }}<button type="submit">Create account</button></form>
+<p class="muted">Already registered? <a href="{% url 'login' %}">Log in</a></p></div></div>{% endblock %}

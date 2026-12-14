@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}My jobs{% endblock %}
+{% block content %}<div class="row"><h1>My jobs</h1><a class="btn" href="{% url 'job_new' %}">Post a job</a></div><p class="sub"></p>
+<div class="card tablewrap"><table><thead><tr><th>Title</th><th>Category</th><th>Skills</th><th>Openings</th><th>Applicants</th><th>Status</th><th></th></tr></thead><tbody>
+{% for j in jobs %}<tr><td>{{ j.title }}</td><td>{{ j.category.name }}</td><td>{% for s in j.skill_list %}<span class="chip">{{ s }}</span>{% endfor %}</td><td>{{ j.openings }}</td><td>{{ j.n_apps }}</td>
+<td>{% if j.is_open %}<span class="badge selected">Open</span>{% else %}<span class="badge">Closed</span>{% endif %}</td><td><a href="{% url 'job_edit' j.pk %}">Edit</a></td></tr>
+{% empty %}<tr><td colspan="7" class="muted">No jobs yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
